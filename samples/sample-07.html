@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Sticker Sheet — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 07 of 20 for parixit.dev — type surrounded by scattered hard-shadow stickers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero-copy{position:relative;z-index:2;max-width:46rem}
+.stk{position:absolute;z-index:1}
+.s1{top:17%;right:29%;transform:rotate(8deg);animation:floatA 6s ease-in-out infinite}
+.s2{top:31%;right:8%;transform:rotate(-6deg);animation:floatB 7s ease-in-out infinite}
+.s3{top:52%;right:23%;transform:rotate(4deg);animation:floatC 6.4s ease-in-out infinite}
+.s4{top:70%;right:7%;transform:rotate(-8deg);animation:floatA 7.2s ease-in-out infinite}
+.s5{bottom:11%;right:36%;transform:rotate(6deg);animation:floatB 6.8s ease-in-out infinite}
+.s6{top:14%;right:10%;transform:rotate(3deg);animation:floatC 5.8s ease-in-out infinite}
+@media(max-width:960px){.stk{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <span class="chip lime stk s1" aria-hidden="true">launch ↗</span>
+  <span class="chip ink stk s2" aria-hidden="true">no jargon</span>
+  <span class="chip stk s3" aria-hidden="true">SEO ✓</span>
+  <span class="chip clay stk s4" aria-hidden="true">React + Node</span>
+  <span class="chip stk s5" aria-hidden="true">fixed quotes</span>
+  <span class="chip ink stk s6" aria-hidden="true">&lt; 24h reply</span>
+
+  <div class="hero-copy">
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business <em>look serious.</em></h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

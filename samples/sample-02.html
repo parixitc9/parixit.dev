@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · Big Type Poster — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 02 of 20 for parixit.dev — pure oversized editorial typography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{justify-content:flex-end;padding-bottom:3.5rem}
+.hero h1{max-width:none;font-size:clamp(2.7rem,10.5vw,9rem);line-height:.94;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero h1 em{text-transform:none;letter-spacing:-.02em}
+.poster-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap;margin-top:3.2rem}
+.poster-foot .hero-sub{margin-top:0}
+.pf-right{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}
+.pf-right .badge{margin-bottom:0}
+.pf-right .cta-row{margin-top:0}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <h1>
+    <span>I build</span>
+    <span class="out">websites</span>
+    <span>that make your</span>
+    <span>business <em>look serious.</em></span>
+  </h1>
+  <div class="poster-foot">
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="pf-right">
+      <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#">Start a project ↗</a>
+        <a class="btn btn-ghost" href="#">See my work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

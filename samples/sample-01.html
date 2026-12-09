@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Floating Dev Scene — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 01 of 20 for parixit.dev — floating code editor, terminal and chips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero-copy{position:relative;z-index:2;max-width:50rem}
+.scene{position:absolute;top:50%;right:clamp(0rem,4vw,4rem);transform:translateY(-52%);
+  width:min(540px,42vw);height:540px;z-index:1}
+.editor{position:absolute;top:14px;left:0;width:86%;animation:floatA 7s ease-in-out infinite}
+.code{padding:1.1rem 1.2rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.95;
+  background:#14140f;color:rgba(244,241,234,.85);white-space:pre}
+.code .kw{color:#ff6b47}.code .fn{color:#c8ff3d}.code .str{color:#8ad7ff}
+.code .cm{color:rgba(244,241,234,.35);font-style:italic}
+.caret{display:inline-block;width:7px;height:.95em;background:#c8ff3d;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term{position:absolute;bottom:34px;right:0;width:62%;animation:floatB 8s ease-in-out infinite}
+.tbody{padding:1rem 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:2}
+.tbody .p{color:var(--clay);font-weight:500}
+.tbody .ok{color:var(--lime-deep);font-weight:500}
+.tbody .dim{color:var(--ink-soft)}
+.scene .chip{position:absolute}
+.c1{top:-8px;right:10%;animation:floatB 5.5s ease-in-out infinite}
+.c2{top:34%;left:-18px;animation:floatC 6s ease-in-out infinite}
+.c3{bottom:8%;left:6%;animation:floatA 7s ease-in-out infinite}
+.c4{top:58%;right:-12px;animation:floatB 6.4s ease-in-out infinite}
+@media(max-width:1020px){.scene{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="scene" aria-hidden="true">
+    <div class="win editor">
+      <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">site.jsx — parixit.dev</span></div>
+      <div class="code"><span class="kw">import</span> { motion } <span class="kw">from</span> <span class="str">'framer-motion'</span>;
+<span class="cm">// clean code, bold design</span>
+<span class="kw">const</span> <span class="fn">Site</span> = () =&gt; {
+  <span class="kw">const</span> [live] = <span class="fn">useState</span>(<span class="str">true</span>);
+  <span class="kw">return</span> &lt;<span class="fn">Hero</span> fast clear /&gt;;
+};
+<span class="kw">export default</span> <span class="fn">Site</span>;<span class="caret"></span></div>
+    </div>
+    <div class="win term">
+      <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">zsh — dev server</span></div>
+      <div class="tbody">
+        <div><span class="p">➜</span> npm run build</div>
+        <div><span class="ok">✓</span> <span class="dim">ready in</span> 231ms</div>
+        <div><span class="dim">➜ live:</span> parixit.dev</div>
+      </div>
+    </div>
+    <span class="chip lime c1">&lt;/&gt;</span>
+    <span class="chip ink c2">{ state }</span>
+    <span class="chip c3">git push origin main</span>
+    <span class="chip ink c4">:hover</span>
+  </div>
+
+  <div class="hero-copy">
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business <em>look serious.</em></h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

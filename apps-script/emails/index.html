@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parixit — 10 confirmation email samples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="../../style.css">
+<style>
+.ghead{padding:3.5rem var(--pad) 2rem;max-width:62rem}
+.ghead .k{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--ink-soft);letter-spacing:.08em;margin-bottom:1.2rem}
+.ghead h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;font-weight:600;line-height:1.05}
+.ghead h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--lime-deep)}
+.ghead p{color:var(--ink-soft);line-height:1.65;max-width:42rem;margin-top:1rem}
+.ghead code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:var(--paper-2);padding:.15em .45em;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.6rem;padding:1rem var(--pad) 5rem;max-width:90rem;margin:0 auto}
+.ecard{border:1px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:5px 5px 0 var(--shadow)}
+.eframe{height:380px;overflow:hidden;border-bottom:1px solid var(--ink);background:var(--paper-2)}
+.eframe iframe{width:640px;height:1140px;transform:scale(.333);transform-origin:0 0;border:0}
+.ebody{padding:.9rem 1.1rem 1.1rem;display:flex;align-items:baseline;gap:.6rem}
+.enum{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--ink-soft)}
+.ename{font-weight:600;font-size:1rem}
+.efull{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--lime)}
+.efull:hover{color:var(--lime-deep)}
+</style>
+</head>
+<body>
+
+<div class="ghead">
+  <div class="k">PARIXIT.DEV / CONFIRMATION EMAIL SAMPLES</div>
+  <h1>Ten ways to say <em>“got it”.</em></h1>
+  <p>Every sample is a complete, table-based HTML email in the paper + lime + ink palette — no images, no web-font dependency, no external CSS, so it renders the same in Gmail, Outlook and Apple Mail. Previews below are filled with dummy data; the real files use <code>{{name}}</code>-style placeholders.</p>
+  <p><strong>Live now:</strong> 02, the terminal receipt — already copied to <code>apps-script/Email.html</code>. <strong>To switch:</strong> open another sample, copy everything, paste it into the Apps Script HTML file named <code>Email</code>. That is the only step — <code>Code.gs</code> reads whatever is in there.</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+var SAMPLES = [
+  ['Paper card',      'Lime bar, offset shadow — the site’s window DNA'],
+  ['Terminal receipt','Ink terminal, mono log lines, lime prompt'],
+  ['Editorial',       'Big type, serif italic accent, almost no boxes'],
+  ['Lime block',      'Bold lime header plus a clean data table'],
+  ['Ticket stub',     'Perforated receipt with a lime status strip'],
+  ['Next steps',      'Numbered 01/02/03 cards from the process section'],
+  ['Dark mode',       'Ink background, lime accents, paper text'],
+  ['Spec sheet',      'Invoice-style ruled rows, numbered fields'],
+  ['Pinned note',     'Lime sticky note with a clay detail'],
+  ['Plain letter',    'Just typography, a lime rule and a signature']
+];
+
+var DEMO = {
+  name: 'Aarav Mehta',
+  email: 'aarav@northwind.co',
+  project_type: 'Business Website',
+  budget: '₹50k–₹1L / $600–$1200',
+  timeline: 'Within 1 month',
+  details: 'We are a 12-person accounting firm in Ahmedabad and our current site is a 2016 WordPress theme that looks nothing like us.<br>Need 5 pages, a contact form and a proper services section. References: stripe.com, linear.app.',
+  date: '26 Oct 2026'
+};
+
+var grid = document.getElementById('grid');
+
+SAMPLES.forEach(function (s, i) {
+  var n = String(i + 1).padStart(2, '0');
+  var file = 'email-' + n + '.html';
+
+  var card = document.createElement('div');
+  card.className = 'ecard';
+  card.innerHTML =
+    '<div class="eframe"><iframe title="' + s[0] + ' preview" loading="lazy"></iframe></div>' +
+    '<div class="ebody"><span class="enum">' + n + '</span>' +
+    '<span class="ename">' + s[0] + '</span>' +
+    '<a class="efull" href="' + file + '" target="_blank">RAW ↗</a></div>';
+  card.querySelector('.ename').title = s[1];
+  grid.appendChild(card);
+
+  fetch(file).then(function (r) { return r.text(); }).then(function (html) {
+    card.querySelector('iframe').srcdoc = html.replace(/\{\{(\w+)\}\}/g, function (m, k) {
+      return DEMO[k] == null ? '' : DEMO[k];
+    });
+  });
+});
+</script>
+
+</body>
+</html>

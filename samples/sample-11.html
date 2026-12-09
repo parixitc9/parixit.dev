@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Card Fan — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 11 of 20 for parixit.dev — three project cards fanned like polaroids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{display:grid;grid-template-columns:1fr auto;gap:clamp(2rem,5vw,4rem);align-items:center}
+.fan{position:relative;width:min(430px,36vw);height:470px}
+.fcard{position:absolute;width:82%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.f1{top:2%;left:-2%;transform:rotate(-7deg);z-index:1}
+.f2{top:25%;left:14%;transform:rotate(2deg);z-index:2}
+.f3{top:49%;left:2%;transform:rotate(7deg);z-index:3}
+.fcard:hover{transform:rotate(0) translateY(-8px);z-index:5}
+.fbody{padding:1.2rem 1.3rem}
+.fname{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.5rem}
+.ftags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.ftags b{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.62rem;color:var(--ink-soft);
+  border:1px solid var(--line);padding:.2rem .55rem;border-radius:100px}
+.fgo{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--lime-deep);margin-top:.9rem}
+@media(max-width:1020px){.fan{display:none}.hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business <em>look serious.</em></h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+
+  <div class="fan" aria-hidden="true">
+    <div class="win fcard f1">
+      <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">thebrownprint.ca</span></div>
+      <div class="fbody">
+        <div class="fname">The Brown Print</div>
+        <div class="ftags"><b>Client</b><b>Video studio</b></div>
+        <div class="fgo">→ view case</div>
+      </div>
+    </div>
+    <div class="win fcard f2">
+      <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">yantrashruti.in</span></div>
+      <div class="fbody">
+        <div class="fname">YantraShruti 2k26</div>
+        <div class="ftags"><b>Hackathon</b><b>Platform</b></div>
+        <div class="fgo">→ view case</div>
+      </div>
+    </div>
+    <div class="win fcard f3">
+      <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">news-buzz.app</span></div>
+      <div class="fbody">
+        <div class="fname">NEWS-BUZZ</div>
+        <div class="ftags"><b>CMS</b><b>MySQL</b></div>
+        <div class="fgo">→ view case</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

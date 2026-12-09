@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Front Page — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 15 of 20 for parixit.dev — broadsheet newspaper masthead treatment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{justify-content:flex-start;padding-top:8rem;text-align:center}
+.ed{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.2em;color:var(--ink-soft)}
+.mast{font-family:'Instrument Serif',serif;font-size:clamp(2rem,5.5vw,3.6rem);letter-spacing:.01em;margin-top:.4rem}
+.dateline{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;color:var(--ink-soft);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  padding:.55rem .2rem;margin:1.1rem 0 2.8rem}
+.hero h1{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;max-width:20ch;
+  margin-inline:auto;font-size:clamp(2.4rem,6.4vw,5rem);line-height:1.06}
+.cols{column-count:2;column-gap:2.6rem;column-rule:1px solid var(--line);max-width:52rem;margin:2.4rem auto 0;
+  text-align:left;color:var(--ink-soft);line-height:1.7;font-size:.95rem}
+.cols p+p{margin-top:1rem}
+.cols p:first-of-type::first-letter{font-family:'Instrument Serif',serif;font-size:3.3em;float:left;
+  line-height:.78;padding:.06em .14em 0 0;color:var(--ink)}
+.cta-row{justify-content:center;margin-top:2.6rem}
+@media(max-width:720px){.cols{column-count:1}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="ed">EST. 2024 — WORLDWIDE EDITION</div>
+  <div class="mast">The Parixit Times</div>
+  <div class="dateline">
+    <span>VOL. 01 — NO. 20</span>
+    <span>GUJARAT, INDIA · JULY 2026</span>
+    <span>PRICE: ONE EMAIL</span>
+  </div>
+
+  <h1>I build websites that make your business <em class="hl-lime">look serious.</em></h1>
+
+  <div class="cols">
+    <p>Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet. No jargon, no hourly surprises — a fixed quote, a clear timeline, and a site that works on every phone.</p>
+    <p>From business websites to web apps and fixes for slow, dated sites: each project ships fast, shows up on Google, and comes with support after launch. Reply within 24 hours — usually much faster, from a person, not an autoresponder.</p>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#">Start a project ↗</a>
+    <a class="btn btn-ghost" href="#">See my work</a>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

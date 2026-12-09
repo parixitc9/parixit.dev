@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 · Poster Corners — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 20 of 20 for parixit.dev — Swiss poster with pinned corners and a bottom-heavy headline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{min-height:100vh;padding:0}
+.hero h1{position:absolute;left:var(--pad);bottom:3rem;font-size:clamp(2.6rem,7.5vw,6.6rem);max-width:12ch}
+.pr{position:absolute;right:var(--pad);bottom:3.4rem;max-width:21rem;display:flex;flex-direction:column;
+  gap:1.3rem;align-items:flex-start}
+.pr .badge{margin-bottom:0}
+.pr .hero-sub{margin-top:0;font-size:.95rem}
+.pr .cta-row{margin-top:0}
+.meta{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.16em;
+  color:var(--ink-soft);line-height:2}
+.m1{top:6.6rem;right:var(--pad);text-align:right}
+.m2{top:42%;left:1.2rem;writing-mode:vertical-rl}
+.m3{top:6.6rem;left:var(--pad)}
+.bast{position:absolute;top:15%;right:16%;font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(6rem,14vw,12rem);color:var(--clay);line-height:1;animation:floatA 8s ease-in-out infinite}
+@media(max-width:1120px){
+  .hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    padding:7.5rem var(--pad) 4rem;min-height:92vh}
+  .hero h1,.pr{position:static}
+  .pr{max-width:34rem;margin-top:1.6rem}
+  .meta,.bast{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="meta m1" aria-hidden="true">N 21.1702° · E 72.8311°<br>GUJARAT, INDIA</div>
+  <div class="meta m2" aria-hidden="true">PORTFOLIO — 2026</div>
+  <div class="meta m3" aria-hidden="true">FULL-STACK DEVELOPER</div>
+  <span class="bast" aria-hidden="true">*</span>
+
+  <h1>I build websites that make your business <em>look serious.</em></h1>
+
+  <div class="pr">
+    <div class="badge"><span class="pulse"></span>AVAILABLE — WORLDWIDE</div>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

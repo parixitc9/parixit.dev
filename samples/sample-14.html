@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Lime Slab — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 14 of 20 for parixit.dev — the whole hero inside one lime slab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{padding-top:7.5rem;padding-bottom:3.2rem}
+.slab{background:var(--lime);border:1px solid #14140f;border-radius:28px;
+  box-shadow:12px 12px 0 var(--shadow);padding:clamp(2.2rem,6vw,4.5rem);color:#14140f}
+.slab h1{color:#14140f;max-width:16ch}
+.slab .hero-sub{color:rgba(20,20,15,.72)}
+.slab .badge{border-color:rgba(20,20,15,.35);background:rgba(244,241,234,.45);color:#14140f}
+.slab .pulse{background:#14140f;animation:none;box-shadow:none}
+.slab .btn-primary{background:#14140f;color:var(--lime);border-color:#14140f}
+.slab .btn-primary:hover{background:#f4f1ea;color:#14140f}
+.slab .btn-ghost{border-color:#14140f;color:#14140f}
+.slab .btn-ghost:hover{background:#14140f;color:var(--lime)}
+.slab-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-top:3rem;
+  font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(20,20,15,.6)}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="slab">
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business <em>look serious.</em></h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+    <div class="slab-foot">
+      <span>GUJARAT, IN — WORKING WORLDWIDE</span>
+      <span>MERN + AI TOOLING</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

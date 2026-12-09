@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Bento Board — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 03 of 20 for parixit.dev — headline beside a bento grid of proof cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.cell{border:1px solid var(--ink);border-radius:18px;padding:1.5rem;background:var(--paper);
+  box-shadow:6px 6px 0 var(--shadow);transition:transform .4s cubic-bezier(.2,.7,.2,1),background .4s}
+.cell:hover{transform:translateY(-5px)}
+.cell .k{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--ink-soft);margin-bottom:.8rem}
+.cell .big{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+.cell p{color:var(--ink-soft);font-size:.85rem;margin-top:.4rem}
+.cell.lime{background:var(--lime);color:#14140f}
+.cell.lime .k,.cell.lime p{color:rgba(20,20,15,.65)}
+.cell.inkc{background:var(--ink);color:var(--paper)}
+.cell.inkc .k{color:rgba(244,241,234,.55)}
+.cell.inkc .mono{font-family:'JetBrains Mono',monospace;font-size:.7rem;line-height:2}
+.cell.inkc .ok{color:var(--lime)}
+.statusrow{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.05rem}
+@media(max-width:940px){.hgrid{grid-template-columns:1fr}.bento{max-width:480px}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="hgrid">
+    <div>
+      <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+      <h1>I build websites that make your business <em>look serious.</em></h1>
+      <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#">Start a project ↗</a>
+        <a class="btn btn-ghost" href="#">See my work</a>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="cell lime">
+        <div class="k">PROJECTS</div>
+        <div class="big">12+</div>
+        <p>shipped &amp; live</p>
+      </div>
+      <div class="cell inkc">
+        <div class="k">// TERMINAL</div>
+        <div class="mono">$ npm run dev<br><span class="ok">✓</span> ready in 231ms</div>
+      </div>
+      <div class="cell">
+        <div class="k">FOCUS</div>
+        <div class="big">MERN</div>
+        <p>+ AI tooling</p>
+      </div>
+      <div class="cell">
+        <div class="k">STATUS</div>
+        <div class="statusrow"><span class="pulse"></span>Open to work</div>
+        <p>reply &lt; 24h</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

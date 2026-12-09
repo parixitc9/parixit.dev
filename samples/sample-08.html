@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Blueprint — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 08 of 20 for parixit.dev — graph-paper background with measurement annotations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{background-image:linear-gradient(var(--line) 1px,transparent 1px),
+  linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px}
+.hero-copy{position:relative;z-index:2;max-width:50rem}
+.dim-line{position:relative;margin-top:2.8rem;border-top:1px dashed var(--clay);width:min(34rem,86%)}
+.dim-line::before,.dim-line::after{content:"";position:absolute;top:-6px;width:1px;height:12px;background:var(--clay)}
+.dim-line::before{left:0}
+.dim-line::after{right:0}
+.dim-lab{position:absolute;top:-.6em;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;
+  font-size:.64rem;color:var(--clay);background:var(--paper);padding:0 .7rem;white-space:nowrap}
+.spec{position:absolute;top:26%;right:var(--pad);z-index:1;font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  color:var(--ink);border:1px solid var(--ink);border-radius:14px;padding:1.1rem 1.3rem;background:var(--paper);
+  line-height:2.1;box-shadow:6px 6px 0 var(--shadow);animation:floatC 8s ease-in-out infinite}
+.spec b{display:block;letter-spacing:.12em;margin-bottom:.3rem}
+.spec .ok{color:var(--lime-deep);font-weight:500}
+.plus{position:absolute;font-family:'JetBrains Mono',monospace;color:var(--ink-soft);font-size:1rem;z-index:1}
+.pl1{top:6.2rem;left:1.4rem}.pl2{top:6.2rem;right:1.4rem}.pl3{bottom:1.2rem;left:1.4rem}.pl4{bottom:1.2rem;right:1.4rem}
+.fig{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--ink-soft);margin-bottom:1.6rem}
+@media(max-width:1000px){.spec{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <span class="plus pl1" aria-hidden="true">+</span>
+  <span class="plus pl2" aria-hidden="true">+</span>
+  <span class="plus pl3" aria-hidden="true">+</span>
+  <span class="plus pl4" aria-hidden="true">+</span>
+
+  <div class="spec" aria-hidden="true">
+    <b>SPEC SHEET</b>
+    fast ......... <span class="ok">yes</span><br>
+    clear ........ <span class="ok">yes</span><br>
+    responsive ... <span class="ok">yes</span><br>
+    jargon ....... none
+  </div>
+
+  <div class="hero-copy">
+    <div class="fig">FIG. 01 — HOMEPAGE HERO / SCALE 1:1</div>
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business <em>look serious.</em></h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="dim-line" aria-hidden="true"><span class="dim-lab">measured in trust, not pixels</span></div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

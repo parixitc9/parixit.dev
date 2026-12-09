@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · Annotated — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 09 of 20 for parixit.dev — a clay circle and margin notes around the promise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero-copy{position:relative;z-index:2;max-width:52rem}
+.circ{position:relative;display:inline-block;white-space:nowrap}
+.circ svg{position:absolute;left:-6%;top:-16%;width:112%;height:132%;overflow:visible;pointer-events:none}
+.circ ellipse{fill:none;stroke:var(--clay);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s .8s forwards cubic-bezier(.4,0,.2,1)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.note{position:absolute;z-index:1;color:var(--clay)}
+.n1{top:26%;right:8%;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.25rem;transform:rotate(-4deg);text-align:right}
+.n1 svg{display:block;margin:.5rem 0 0 auto}
+.n2{bottom:17%;left:40%;font-family:'JetBrains Mono',monospace;font-size:.72rem;transform:rotate(3deg)}
+@media(max-width:960px){.note{display:none}}
+@media(prefers-reduced-motion:reduce){.circ ellipse{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="note n1" aria-hidden="true">
+    this is the goal
+    <svg width="80" height="52" viewBox="0 0 80 52" fill="none">
+      <path d="M74 6 C 46 10, 26 26, 8 46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 40 L8 46 L19 49" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+  </div>
+  <div class="note n2" aria-hidden="true">↖ start here</div>
+
+  <div class="hero-copy">
+    <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+    <h1>I build websites that make your business
+      <span class="circ"><em>look serious.</em>
+        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="150" cy="50" rx="144" ry="40" pathLength="100" transform="rotate(-2 150 50)"/>
+        </svg>
+      </span>
+    </h1>
+    <p class="hero-sub">Hi, I'm Parixit — a full-stack developer. You describe what you need; I handle the design, the code, and putting it live on the internet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Start a project ↗</a>
+      <a class="btn btn-ghost" href="#">See my work</a>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>

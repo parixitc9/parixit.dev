@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 · Terminal First — Parixit hero sample</title>
+<meta name="description" content="Hero design sample 06 of 20 for parixit.dev — the pitch delivered inside one big terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var s=localStorage.getItem('theme');var d=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=s||d;})();</script>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero{align-items:center;text-align:center}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);max-width:24ch;margin-inline:auto}
+.hero .badge{margin-inline:auto}
+.bigterm{width:min(740px,100%);margin:2.8rem auto 0;text-align:left;animation:floatC 9s ease-in-out infinite}
+.tbody{padding:1.4rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:2.15}
+.tl{opacity:0;animation:lineIn .5s forwards}
+.tl:nth-child(1){animation-delay:.4s}
+.tl:nth-child(2){animation-delay:.9s}
+.tl:nth-child(3){animation-delay:1.4s}
+.tl:nth-child(4){animation-delay:1.9s}
+.tl:nth-child(5){animation-delay:2.4s}
+.tl:nth-child(6){animation-delay:2.9s}
+@keyframes lineIn{to{opacity:1}}
+.tbody .p{color:var(--clay);font-weight:500}
+.tbody .ok{color:var(--lime-deep);font-weight:500}
+.tbody .dim{color:var(--ink-soft)}
+.caret{display:inline-block;width:8px;height:1em;background:var(--lime-deep);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cta-row{justify-content:center;margin-top:2.6rem}
+@media(prefers-reduced-motion:reduce){.tl{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Main">
+  <a class="brand" href="index.html"><span class="dot"></span>PARIXIT<span class="brand-tld">.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Services</a></li><li><a href="#">Work</a></li><li><a href="#">Process</a></li><li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark / light mode">☾</button>
+    <a href="#" class="nav-cta">GET A QUOTE ↗</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="badge"><span class="pulse"></span>AVAILABLE FOR NEW PROJECTS — WORLDWIDE</div>
+  <h1>I build websites that make your business <em>look serious.</em></h1>
+
+  <div class="win bigterm">
+    <div class="win-bar"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wt">zsh — parixit.dev</span></div>
+    <div class="tbody">
+      <div class="tl"><span class="p">$</span> whoami</div>
+      <div class="tl">Parixit — full-stack web developer</div>
+      <div class="tl"><span class="p">$</span> parixit --what-you-get</div>
+      <div class="tl"><span class="ok">✓</span> design, code &amp; launch — handled end-to-end</div>
+      <div class="tl"><span class="p">$</span> parixit --status</div>
+      <div class="tl"><span class="ok">●</span> available for new projects — worldwide <span class="caret"></span></div>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#">Start a project ↗</a>
+    <a class="btn btn-ghost" href="#">See my work</a>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-inner">
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+  <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>REST APIs</span>
+</div></div>
+
+<section class="stats-sec" aria-label="Trust stats">
+  <div class="stat reveal"><div class="n">12+</div><div class="l">PROJECTS DELIVERED</div></div>
+  <div class="stat reveal"><div class="n">3</div><div class="l">COUNTRIES SERVED</div></div>
+  <div class="stat reveal"><div class="n">&lt;24h</div><div class="l">REPLY TIME</div></div>
+  <div class="stat reveal"><div class="n">100%</div><div class="l">MOBILE-FRIENDLY BUILDS</div></div>
+</section>
+</main>
+
+<script src="base.js"></script>
+</body>
+</html>
