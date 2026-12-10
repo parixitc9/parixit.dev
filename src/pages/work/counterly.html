@@ -1,0 +1,176 @@
+<!-- {
+  "title": "Counterly — Invoice & Inventory Software Case Study | parixit.dev",
+  "crumb": "Counterly",
+  "description": "Case study: Counterly, a Windows app for GST invoices, lot-based inventory and real gross profit — local-first, offline billing and automated backups.",
+  "ogType": "article",
+  "preload": "/assets/img/work/counterly-home-1440.webp",
+  "schema": {"@type": "SoftwareApplication", "name": "Counterly", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.7", "url": "https://counterlyweb.vercel.app/", "creator": {"@type": "Person", "name": "Parixit Chaudhari", "url": "https://www.parixit.dev/"}}
+} -->
+
+<article>
+<header class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/work">Work</a></li><li><span aria-current="page">Counterly</span></li></ol></nav>
+    <p class="label" data-reveal="up" style="margin-bottom:1.5rem"><span class="label__num">02</span>Case study</p>
+    <h1 class="page-hero__title" data-split>Counterly.</h1>
+    <div class="grid page-hero__sub">
+      <p class="label" data-reveal="up"><span class="status">In development</span></p>
+      <p class="lead" data-reveal="up">Invoice and inventory software for the shop counter: GST invoices, stock tracked lot by lot and real gross profit — in a Windows app that works offline and keeps every record on the owner’s own PC.</p>
+    </div>
+
+    <dl class="facts" data-reveal="up" style="margin-top:clamp(3rem,6vw,5rem)">
+      <div><dt>Type</dt><dd>Own product — Windows desktop software</dd></div>
+      <div><dt>Role</dt><dd>Product, design and engineering</dd></div>
+      <div><dt>Stack</dt><dd>Electron, React, TypeScript, Prisma, SQLite</dd></div>
+      <div><dt>Status</dt><dd>In active development — version 1.0.7</dd></div>
+      <div><dt>Website</dt><dd><a class="link" href="https://counterlyweb.vercel.app/" target="_blank" rel="noopener">counterlyweb.vercel.app<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+    </dl>
+
+    <figure class="cs-hero-media">
+      <div class="frame">
+        <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>counterlyweb.vercel.app</span></div>
+        <div class="media" data-reveal="clip">
+          <img src="/assets/img/work/counterly-home-1440.webp" srcset="/assets/img/work/counterly-home-800.webp 800w, /assets/img/work/counterly-home-1440.webp 1440w" sizes="(min-width: 1680px) 1550px, 92vw" width="1440" height="900" fetchpriority="high" decoding="async" alt="Counterly’s product website on desktop: the headline ‘Billing, stock and real profit for your shop counter’ beside the billing screen, showing a four-item bill with 18% GST and a total payable of ₹17,110, using example data.">
+        </div>
+      </div>
+      <figcaption>Counterly’s product website, with the billing screen shown using example data.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="problem-title">
+  <div class="wrap">
+    <div class="grid cs-block">
+      <p class="label cs-block__label"><span class="label__num">A</span>The problem</p>
+      <div class="cs-block__body">
+        <h2 class="h3" id="problem-title" data-reveal="up">Small businesses bill every day, but rarely know their real profit.</h2>
+        <div class="prose" data-reveal="up" style="margin-top:1.5rem">
+          <p>Shops, wholesalers and small factories buy the same product at different prices over time, sell at negotiated rates and must issue tax-correct invoices. Spreadsheets and generic billing tools tend to miss the details that matter: which stock was actually sold, what it really cost, and how tax should be split for a buyer in another state.</p>
+          <p>The result is guesswork — margins calculated at today’s price instead of what was paid, stock counts that drift and invoices that need fixing by hand. Counterly puts billing, stock and profit in one place, built around how a counter actually runs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="grid section-head">
+      <p class="label"><span class="label__num">B</span>What it does</p>
+      <h2 class="section-head__title h2" id="features-title" data-split>Made for the counter,<br>not the accountant.</h2>
+    </div>
+    <ul class="items items--3" data-stagger>
+      <li class="item"><span class="item__num">01 — Invoices</span><h3>Invoice generation</h3><p>GST tax invoices with HSN on every line. In-state bills split into CGST and SGST; a buyer from another state switches the bill to IGST automatically. Each A4 PDF carries the shop’s logo, GSTIN and place of supply.</p></li>
+      <li class="item"><span class="item__num">02 — Inventory</span><h3>Inventory management</h3><p>Every purchase is recorded as its own lot — quantity, cost, date, supplier and batch. The oldest stock sells first, quantities go to three decimals for kg, litre and metre, and the cart can’t sell stock that isn’t there.</p></li>
+      <li class="item"><span class="item__num">03 — Automation</span><h3>Workflow automation</h3><p>Invoices go out by WhatsApp or email after checkout through a queue with retries and no double sends. A full backup runs every day with the last 14 kept, and every record exports to CSV.</p></li>
+      <li class="item"><span class="item__num">04 — Dashboard</span><h3>The shop at a glance</h3><p>Today’s sales, bills, units and low stock up front. Sales over time, payment mix, top products, stock health and profit for any date range.</p></li>
+      <li class="item"><span class="item__num">05 — Billing</span><h3>Fast at the counter</h3><p>Search by name or SKU, or scan with a USB barcode scanner. Change the rate on one bill without touching the master price, then take cash, UPI or card with change worked out.</p></li>
+      <li class="item"><span class="item__num">06 — Records</span><h3>Corrections that keep the record</h3><p>Cancel a bill with a reason: the bill number stays, stock returns to the lots it came from, and reports leave it out.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="profit-title">
+  <div class="wrap">
+    <div class="grid section-head">
+      <p class="label"><span class="label__num">C</span>Real profit</p>
+      <h2 class="section-head__title h2" id="profit-title" data-split>Profit from what<br>you actually paid.</h2>
+      <p class="section-head__intro" data-reveal="up">Each purchase is kept as its own lot, and sales draw from the oldest lot first. Gross profit comes from the exact units that left the shop — and a missing cost is flagged, never counted as zero.</p>
+    </div>
+    <div class="grid">
+      <figure class="c-4-12">
+        <div class="lots" role="img" aria-label="Worked example: 15 bags sold at ₹1,050 each. Lot 1 had 10 bags bought at ₹900, all sold. Lot 2 had 10 bags bought at ₹1,000, of which 5 were sold. Sales before GST ₹15,750, cost of goods sold ₹14,000, gross profit ₹1,750 or 11.1 percent. Pricing all 15 at today’s ₹1,000 would have reported only ₹750.">
+          <p class="lots__head" style="margin-bottom:1.5rem"><strong>15 bags sold at ₹1,050 each</strong><span>Worked example</span></p>
+          <div class="lots__row">
+            <p class="lots__head"><strong>Lot 1 · 10 bags at ₹900</strong><span>10 of 10 sold</span></p>
+            <div class="lots__cells" aria-hidden="true"><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i></div>
+          </div>
+          <div class="lots__row">
+            <p class="lots__head"><strong>Lot 2 · 10 bags at ₹1,000</strong><span>5 of 10 sold</span></p>
+            <div class="lots__cells" aria-hidden="true"><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i class="sold"></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <dl class="lots__sum" aria-hidden="true">
+            <div><dt>Sales before GST</dt><dd>₹15,750</dd></div>
+            <div><dt>Cost of goods sold</dt><dd>₹14,000</dd></div>
+            <div class="is-key"><dt>Gross profit · 11.1%</dt><dd>₹1,750</dd></div>
+          </dl>
+          <p class="lots__foot" aria-hidden="true">Pricing all 15 bags at today’s ₹1,000 would have reported ₹750 — less than half the real figure.</p>
+        </div>
+        <figcaption>Illustration of Counterly’s lot-based costing, using the worked example from its documentation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-dark" aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="grid section-head">
+      <p class="label"><span class="label__num">D</span>Architecture</p>
+      <h2 class="section-head__title h2" id="arch-title" data-split>Local-first,<br>by design.</h2>
+      <p class="section-head__intro" data-reveal="up">A desktop app with clear boundaries between the interface, the system and the data — so billing keeps working without internet and a shop’s records stay on its own machine.</p>
+    </div>
+
+    <ol class="flow" data-reveal aria-label="Counterly architecture, from interface to database">
+      <li class="flow__node"><small>01 · Interface</small><strong>React + TypeScript</strong><p>Runs with no Node.js integration — the screen can’t touch the system directly.</p></li>
+      <li class="flow__node"><small>02 · Main process</small><strong>Electron</strong><p>WhatsApp Cloud API, email and backups. Credentials encrypted with Windows secure storage.</p></li>
+      <li class="flow__node"><small>03 · Data layer</small><strong>Prisma</strong><p>A sale and its stock deduction commit in a single transaction.</p></li>
+      <li class="flow__node flow__node--accent"><small>04 · Storage</small><strong>SQLite on the shop’s PC</strong><p>A database constraint keeps stock from ever going negative.</p></li>
+    </ol>
+
+    <ul class="items items--3" data-stagger style="margin-top:clamp(4rem,8vw,6rem)">
+      <li class="item"><span class="item__num">01</span><h3>Works without internet</h3><p>Billing, stock and reports run offline, and the license key activates offline too. Internet is only used to send invoices.</p></li>
+      <li class="item"><span class="item__num">02</span><h3>Integrity in the database</h3><p>Sales and stock movements succeed or fail together, so the numbers can’t drift apart — negative stock is impossible, not just unlikely.</p></li>
+      <li class="item"><span class="item__num">03</span><h3>Clear security boundaries</h3><p>API tokens and credentials live only in the main process. The interface never sees them.</p></li>
+      <li class="item"><span class="item__num">04</span><h3>Recoverable by default</h3><p>Daily automatic backups with 14 kept, restore on the same or a new PC, and full CSV export — even if a license lapses, no data is deleted.</p></li>
+      <li class="item"><span class="item__num">05</span><h3>The owner keeps the data</h3><p>No cloud account and no monthly server to depend on. The shop’s records live in a database on its own computer.</p></li>
+      <li class="item"><span class="item__num">06</span><h3>Honest about scope</h3><p>Counterly makes GST tax invoices and says plainly that it doesn’t generate government e-invoices or e-way bills.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="web-title">
+  <div class="wrap">
+    <div class="grid section-head">
+      <p class="label"><span class="label__num">E</span>Product website</p>
+      <h2 class="section-head__title h2" id="web-title" data-split>Explained clearly,<br>on any screen.</h2>
+      <p class="section-head__intro" data-reveal="up">The product site walks shop owners through features, pricing, security and setup in plain language — with an interactive billing preview and documentation for getting started.</p>
+    </div>
+    <div class="grid mockups">
+      <figure class="mockups__desktop">
+        <div class="frame">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>counterlyweb.vercel.app</span></div>
+          <div class="media" data-reveal="clip"><img src="/assets/img/work/counterly-home-1440.webp" srcset="/assets/img/work/counterly-home-800.webp 800w, /assets/img/work/counterly-home-1440.webp 1440w" sizes="(min-width: 900px) 62vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Counterly’s product website on a desktop browser."></div>
+        </div>
+      </figure>
+      <div class="mockups__phones">
+        <figure class="phone" data-parallax="0.08"><img src="/assets/img/work/counterly-mobile-400.webp" srcset="/assets/img/work/counterly-mobile-400.webp 400w, /assets/img/work/counterly-mobile-780.webp 780w" sizes="15rem" width="400" height="866" loading="lazy" decoding="async" alt="Counterly’s product website on a phone: headline, Download for Windows and Buy a license buttons, and the start of the billing preview."></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="limits-title">
+  <div class="wrap">
+    <div class="grid cs-block">
+      <p class="label cs-block__label"><span class="label__num">F</span>Current limits</p>
+      <div class="cs-block__body">
+        <h2 class="h3" id="limits-title" data-reveal="up">What it doesn’t do yet — stated openly.</h2>
+        <ul class="problems" data-stagger style="margin-top:2rem">
+          <li>Runs on one Windows PC — no Mac, mobile or multi-branch version yet.</li>
+          <li>Shows gross profit, not full accounts or net profit.</li>
+          <li>Credit balances, partial returns and credit notes aren’t included yet.</li>
+          <li>Makes GST tax invoices, not government e-invoices (IRN) or e-way bills.</li>
+        </ul>
+        <div class="prose" data-reveal="up" style="margin-top:2rem">
+          <p>Counterly is in active development. Version 1.0.7 is available for Windows 10 and 11, and development continues. Listing limits openly is part of building software people can trust — the same principle I bring to client projects.</p>
+        </div>
+        <p data-reveal="up" style="margin-top:2rem"><a class="btn" href="https://counterlyweb.vercel.app/" target="_blank" rel="noopener">Visit Counterly’s website {{arrow-out}}<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="wrap" aria-label="Next case study">
+  <a class="next" href="/work/the-brown-print"><p class="label">Next case study</p><p class="next__title">The Brown Print {{arrow}}</p></a>
+</nav>
+</article>

@@ -10,19 +10,31 @@
    SETUP (once)
    1. Make a Google Sheet. Extensions → Apps Script.
    2. Paste this as Code.gs. Add an HTML file named exactly "Email"
-      and paste apps-script/Email.html into it. (That is sample 02, the
-      terminal receipt — swap in any apps-script/emails/email-NN.html later.)
+      and paste apps-script/Email.html into it (the Swiss-style receipt that
+      matches the site; the older lime designs are in apps-script/emails/).
    3. Deploy → New deployment → Web app
          Execute as:  Me
          Who has access:  Anyone          <- required, or the browser gets a 401
-   4. Copy the /exec URL into ENQUIRY_URL in main.js.
+   4. Copy the /exec URL into ENQUIRY_URL in src/assets/js/site.js, then rebuild.
    5. Open the /exec URL in a browser once — it should print {"ok":true,...}.
    Re-deploy (new version) after every edit, or the old code keeps serving.
+
+   IF THE FORM SAYS "could not be sent": Apps Script → Executions (left sidebar)
+   shows the real error of each failed doPost; the site also logs it to the
+   browser console as "[enquiry] not sent: …".
+   - "No spreadsheet…"              → set SHEET_ID below (standalone script).
+   - "permission" / "Authorization" → pick checkSetup in the editor's function menu,
+                                      press Run, allow access, then Deploy → Manage
+                                      deployments → Edit → Version: New version → Deploy.
    ============================================================ */
 
 var OWNER  = 'parixitc9@gmail.com';
 var SHEET  = 'Enquiries';
-var FIELDS = ['name', 'email', 'project_type', 'budget', 'timeline', 'details'];
+// Leave empty when the script was created from the Sheet (Extensions → Apps Script).
+// If it was created on its own at script.google.com, paste the Sheet's ID here — the long
+// part of its URL: docs.google.com/spreadsheets/d/<SHEET_ID>/edit
+var SHEET_ID = '';
+var FIELDS = ['name', 'business', 'email', 'service', 'budget', 'details'];
 
 function doGet() {
   return json({ ok: true, msg: 'parixit.dev enquiry endpoint is live' });
@@ -67,7 +79,7 @@ function doPost(e) {
       MailApp.sendEmail({
         to: OWNER,
         replyTo: trim(d.email),
-        subject: 'New enquiry — ' + trim(d.project_type) + ' — ' + trim(d.name),
+        subject: 'New enquiry — ' + (trim(d.service) || 'General') + ' — ' + trim(d.name),
         htmlBody: html
       });
     } catch (mailErr) {
@@ -91,7 +103,9 @@ function json(o) {
 }
 
 function sheet() {
-  var ss = SpreadsheetApp.getActive();
+  // bound script (made from the Sheet) → getActive(); standalone script → needs SHEET_ID
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive();
+  if (!ss) throw new Error('No spreadsheet: this script is not attached to a Google Sheet. Set SHEET_ID in Code.gs.');
   var sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   if (sh.getLastRow() === 0) {
     sh.appendRow(['Timestamp'].concat(FIELDS));
@@ -122,8 +136,18 @@ function trim(s) {
   return s == null ? '' : String(s).trim();
 }
 
-/* Run this from the Apps Script editor once after pasting — it proves the paste
-   landed intact and that "Email" is wired up. harness.js covers the rest locally. */
+/* Run this from the editor (function menu → checkSetup → Run) after pasting or editing.
+   The first run asks you to allow access to Sheets and Gmail — the web app needs
+   that permission to save enquiries. It sends no email; it only opens the sheet
+   (creating the "Enquiries" tab if missing) and logs where enquiries will go. */
+function checkSetup() {
+  test_();
+  MailApp.getRemainingDailyQuota(); // makes the permission prompt include "send email as you"
+  var sh = sheet();
+  console.log('ok — enquiries will be saved to "' + sh.getName() + '" in "' + sh.getParent().getName() + '"');
+}
+
+/* Not in the editor's Run menu (names ending in _ are private); checkSetup calls it. */
 function test_() {
   var out = fill('<p>{{name}} · {{details}} · {{missing}}</p>', {
     name: '<script>x</script>',

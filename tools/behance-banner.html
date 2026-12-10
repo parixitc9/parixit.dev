@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Behance profile banner, 3200×410. Re-render with:
+     node tools/render-og.mjs tools/behance-banner.html brand/behance-banner-3200x410.png 3200 410
+     Key content sits in the centre (≈ x 800–2450) so it survives Behance's crop on narrower screens. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400&display=block">
+<style>
+  :root { --m: 112px; --g: 32px; --ink: #111; --muted: #5C5C5C; --line: rgba(17,17,17,.13); --blue: #2457FF; }
+  html, body { margin: 0; width: 3200px; height: 410px; background: #F5F4EF; color: var(--ink); font-family: Geist, Helvetica, Arial, sans-serif; overflow: hidden; }
+  .grid { position: absolute; inset: 0 var(--m); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
+  .guides i { grid-row: 1; border-left: 1px solid var(--line); }
+  .guides i:nth-child(1) { grid-column: 1; } .guides i:nth-child(2) { grid-column: 4; }
+  .guides i:nth-child(3) { grid-column: 7; } .guides i:nth-child(4) { grid-column: 10; }
+  .guides i:nth-child(5) { grid-column: 12; border-left: 0; border-right: 1px solid var(--line); }
+  .content { grid-template-rows: 58px auto 1fr; padding: 52px 0 50px; box-sizing: border-box; }
+
+  .label { font-family: 'Geist Mono', monospace; font-size: 20px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .label b { color: var(--ink); font-weight: 400; margin-right: 14px; }
+  .top { grid-row: 1; margin: 0; align-self: baseline; }
+  .c1 { grid-column: 1 / 4; } .c4 { grid-column: 4 / 7; } .c7 { grid-column: 7 / 10; } .c10 { grid-column: 10 / 13; text-align: right; }
+
+  .who { grid-row: 3; grid-column: 1 / 4; align-self: end; }
+  .who p { margin: 0; font-size: 31px; line-height: 1.2; letter-spacing: -.02em; }
+  .who p + p { margin-top: 14px; font-size: 22px; line-height: 1.45; letter-spacing: -.005em; color: var(--muted); max-width: 30ch; }
+
+  h1 { grid-row: 2 / 4; grid-column: 4 / 11; align-self: end; margin: 0 0 -8px; font-weight: 500; font-size: 132px; line-height: .86; letter-spacing: -.062em; }
+  h1 span { display: block; }
+  h1 .in { position: relative; padding-left: calc((100% + var(--g)) * 3 / 7); }
+  h1 .in i { position: absolute; left: 0; bottom: .2em; width: calc((100% + var(--g)) * 3 / 7 - var(--g)); height: .58em; background: var(--blue); }
+
+  .svc { grid-row: 3; grid-column: 11 / 13; align-self: end; margin: 0; padding: 0; list-style: none; }
+  .svc li { display: flex; gap: 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 22px; letter-spacing: -.01em; }
+  .svc li:last-child { border-bottom: 1px solid var(--line); }
+  .svc li span { font-family: 'Geist Mono', monospace; font-size: 15px; color: var(--muted); letter-spacing: .04em; }
+  .brand { font-weight: 600; letter-spacing: -.035em; font-size: 30px; color: var(--ink); text-transform: none; font-family: Geist, sans-serif; }
+  .brand i { display: inline-block; width: .3em; height: .3em; background: var(--blue); margin: 0 .07em; }
+</style></head>
+<body>
+  <div class="grid guides"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grid content">
+    <p class="label top c1"><b>(00)</b>Parixit Chaudhari</p>
+    <p class="label top c4">Independent Developer &amp; Digital Growth Partner</p>
+    <p class="label top c7">Gujarat, India — working worldwide</p>
+    <p class="top c10" style="margin:0"><span class="brand">parixit<i></i>dev</span></p>
+
+    <div class="who">
+      <p>Websites, software<br>and growth for<br>ambitious businesses.</p>
+    </div>
+
+    <h1><span>Build better.</span><span class="in"><i></i>Grow smarter.</span></h1>
+
+    <ol class="svc">
+      <li><span>01</span>Web Development</li>
+      <li><span>02</span>Search Engine Optimization</li>
+      <li><span>03</span>Meta Advertising</li>
+      <li><span>04</span>Custom Software &amp; Automation</li>
+    </ol>
+  </div>
+</body></html>

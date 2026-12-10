@@ -4,7 +4,7 @@
     {
       "name": "static-site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4180", "--directory", "D:/Parixit/parixit.dev"],
+      "runtimeArgs": ["-m", "http.server", "4180", "--directory", "D:/Parixit/parixit.dev/dist"],
       "port": 4180
     }
   ]

@@ -7,26 +7,33 @@ const assert = require('assert');
 const src = fs.readFileSync(__dirname + '/Code.gs', 'utf8');
 const template = fs.readFileSync(__dirname + '/Email.html', 'utf8');
 
-let sheets, sent, locks, mailThrows;
+let sheets, sent, locks, mailThrows, standalone, openedId;
 
 function reset() {
   sheets = {};
   sent = [];
   locks = { got: 0, released: 0 };
   mailThrows = false;
+  standalone = false; // true = script made at script.google.com, so getActive() is null
+  openedId = null;
 }
 
-const SpreadsheetApp = {
-  getActive: () => ({
-    getSheetByName: (n) => sheets[n] || null,
-    insertSheet: (n) => (sheets[n] = {
-      rows: [],
-      frozen: 0,
-      getLastRow() { return this.rows.length; },
-      appendRow(r) { this.rows.push(r); return this; },
-      setFrozenRows(n) { this.frozen = n; }
-    })
+const spreadsheet = () => ({
+  getName: () => 'parixit.dev enquiries',
+  getSheetByName: (n) => sheets[n] || null,
+  insertSheet: (n) => (sheets[n] = {
+    rows: [],
+    frozen: 0,
+    getName() { return n; },
+    getParent: () => spreadsheet(),
+    getLastRow() { return this.rows.length; },
+    appendRow(r) { this.rows.push(r); return this; },
+    setFrozenRows(n) { this.frozen = n; }
   })
+});
+const SpreadsheetApp = {
+  getActive: () => (standalone ? null : spreadsheet()),
+  openById: (id) => { openedId = id; return spreadsheet(); }
 };
 
 const LockService = {
@@ -37,6 +44,7 @@ const LockService = {
 };
 
 const MailApp = {
+  getRemainingDailyQuota: () => 100,
   sendEmail: (o) => {
     if (mailThrows) throw new Error('Service invoked too many times');
     sent.push(o);
@@ -50,19 +58,21 @@ const ContentService = {
   createTextOutput: (s) => ({ body: s, setMimeType() { return this; } })
 };
 
-const api = new Function(
+const load = (code) => new Function(
   'SpreadsheetApp', 'LockService', 'MailApp', 'HtmlService', 'Utilities', 'ContentService',
-  src + '\nreturn { doPost: doPost, doGet: doGet, test_: test_ };'
+  code + '\nreturn { doPost: doPost, doGet: doGet, test_: test_, checkSetup: checkSetup };'
 )(SpreadsheetApp, LockService, MailApp, HtmlService, Utilities, ContentService);
+const api = load(src);
 
-const post = (payload) => JSON.parse(api.doPost({ postData: { contents: JSON.stringify(payload) } }).body);
+const postTo = (a, payload) => JSON.parse(a.doPost({ postData: { contents: JSON.stringify(payload) } }).body);
+const post = (payload) => postTo(api, payload);
 
 const GOOD = {
   name: 'Aarav Mehta',
+  business: 'Northwind Motors',
   email: 'aarav@northwind.co',
-  project_type: 'Business Website',
-  budget: '\u20B950k\u2013\u20B91L',
-  timeline: 'Within 1 month',
+  service: 'Web development',
+  budget: '$5,000 \u2013 $10,000',
   details: 'Line one\r\nLine two <b>bold</b> & "quoted"'
 };
 
@@ -92,7 +102,7 @@ assert.deepStrictEqual(r, { ok: true, mailed: true });
 
 const sh = sheets['Enquiries'];
 assert.strictEqual(sh.rows.length, 2, 'expected a header row plus one enquiry');
-assert.deepStrictEqual(sh.rows[0], ['Timestamp', 'name', 'email', 'project_type', 'budget', 'timeline', 'details']);
+assert.deepStrictEqual(sh.rows[0], ['Timestamp', 'name', 'business', 'email', 'service', 'budget', 'details']);
 assert.strictEqual(sh.frozen, 1, 'header should be frozen');
 assert.ok(sh.rows[1][0] instanceof Date, 'column A must be a real Date, not a string');
 assert.strictEqual(sh.rows[1][1], 'Aarav Mehta');
@@ -106,13 +116,13 @@ assert.strictEqual(visitor.to, GOOD.email);
 assert.strictEqual(visitor.replyTo, 'parixitc9@gmail.com');
 assert.strictEqual(owner.to, 'parixitc9@gmail.com');
 assert.strictEqual(owner.replyTo, GOOD.email, 'replying to your own copy must reach the visitor');
-assert.ok(owner.subject.includes('Business Website') && owner.subject.includes('Aarav Mehta'));
+assert.ok(owner.subject.includes('Web development') && owner.subject.includes('Aarav Mehta'));
 assert.strictEqual(visitor.htmlBody, owner.htmlBody, 'one render, two sends');
 
 /* 5. the rendered email */
 const html = visitor.htmlBody;
 assert.ok(!/\{\{\w+\}\}/.test(html), 'every placeholder must be filled: ' + (html.match(/\{\{\w+\}\}/g) || []));
-assert.ok(html.includes('Aarav Mehta') && html.includes('aarav@northwind.co'));
+assert.ok(html.includes('Aarav Mehta') && html.includes('aarav@northwind.co') && html.includes('Northwind Motors'));
 assert.ok(html.includes('Line one<br>Line two'), 'CRLF from the textarea must become one <br>');
 assert.ok(!html.includes('\r'), 'no stray carriage return left behind');
 assert.ok(html.includes('&lt;b&gt;bold&lt;/b&gt;'), 'visitor HTML must be escaped');
@@ -132,4 +142,28 @@ assert.strictEqual(locks.released, 1);
 reset();
 assert.strictEqual(JSON.parse(api.doGet().body).ok, true);
 
-console.log('all checks passed — 7 groups');
+/* 8. standalone script with no SHEET_ID: a clear error, nothing mailed */
+reset();
+standalone = true;
+r = post(GOOD);
+assert.strictEqual(r.ok, false);
+assert.ok(/SHEET_ID/.test(r.error), 'error should say how to fix it: ' + r.error);
+assert.strictEqual(sent.length, 0, 'no mail for an enquiry that was not saved');
+assert.strictEqual(locks.released, 1, 'the lock must be released when the write fails');
+
+/* 9. standalone script with SHEET_ID set: opens that sheet and saves */
+reset();
+standalone = true;
+const withId = load(src.replace("var SHEET_ID = '';", "var SHEET_ID = 'sheet-123';"));
+r = postTo(withId, GOOD);
+assert.deepStrictEqual(r, { ok: true, mailed: true });
+assert.strictEqual(openedId, 'sheet-123');
+assert.strictEqual(sheets['Enquiries'].rows.length, 2);
+
+/* 10. checkSetup (run from the editor to grant permissions): opens the sheet, sends nothing */
+reset();
+api.checkSetup();
+assert.ok(sheets['Enquiries'], 'checkSetup should create the Enquiries tab');
+assert.strictEqual(sent.length, 0, 'checkSetup must never send email');
+
+console.log('all checks passed — 10 groups');
