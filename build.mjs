@@ -181,6 +181,7 @@ ${p.url === '/404' ? '<meta name="robots" content="noindex">' : `<link rel="cano
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${SITE}/og.png">
 <meta name="theme-color" content="#F5F4EF">
+<meta name="google-site-verification" content="9MhVcMSyKk0fipalmb0L7L8fV6HCDADpvEBAUHyLLg0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
