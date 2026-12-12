@@ -393,8 +393,14 @@ figcaption { margin-top: .9rem; font-family: var(--font-mono); font-size: .72rem
 /* transform-only entrance for text likely to be the LCP element: painted (and counted) from the first frame */
 @keyframes rise-t { from { transform: translateY(.9rem); } }
 .line--indent { position: relative; }
+.hero__block { display: none; }
 @media (min-width: 900px) {
   .line--indent { padding-left: calc(25% + var(--gutter) / 4); }
+  .hero__block {
+    display: block; position: absolute; left: 0; bottom: .2em;
+    width: calc(25% - var(--gutter) * .75); height: .58em; background: var(--blue);
+    transform-origin: left; animation: grow-x-block 1.2s var(--ease-out) .55s both;
+  }
 }
 @keyframes grow-x-block { from { transform: scaleX(0); } }
 
